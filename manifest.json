@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "本地小说阅读器",
+  "version": "1.0.0",
+  "description": "在 Chrome 中轻松阅读本地 txt 小说，支持书签、目录导航、字体调整等功能",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"]
+    }
+  ],
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "shelf.html",
+        "reader/reader.html",
+        "lib/jschardet.min.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
